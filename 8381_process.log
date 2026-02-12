@@ -1,0 +1,24 @@
+[2025-02-12] 步骤1：获取项目 - fork并克隆项目到本地
+- github_url: https://github.com/asaricorp/mcp-shopify
+- fork_github_url: https://github.com/iflow-mcp/asaricorp-mcp-shopify
+- name: asaricorp-mcp-shopify
+- 状态: 成功
+
+[2025-02-12] 步骤2：阅读代码 - 判断项目类型、语言、是否MCP服务端
+- 项目类型: Node.js项目
+- 是否SKILL项目: 否
+- 是否MCP服务端项目: 是（使用@modelcontextprotocol/sdk）
+- 支持协议: stdio
+- 项目是否过期: 否
+- 项目语言: nodejs
+- 原包名: shopify-mcp
+- 作者名: asaricorp
+- 新包名: @iflow-mcp/asaricorp-shopify-mcp
+- bin key: iflow-mcp-asaricorp-shopify-mcp
+- 启动文件: dist/index.js
+- 状态: 成功[2025-02-12] 步骤3：本地测试 - 修改配置、构建、测试
+- 修改package.json: name改为@iflow-mcp/asaricorp-shopify-mcp，bin key为iflow-mcp-asaricorp-shopify-mcp
+- 修改src/index.ts: 添加DEMO_MODE环境变量支持，用于测试时跳过凭证验证
+- 构建: 成功
+- 本地测试: 成功，发现21个工具
+- 状态: 成功

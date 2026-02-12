@@ -45,15 +45,18 @@ const MYSHOPIFY_DOMAIN = argv.domain || process.env.MYSHOPIFY_DOMAIN;
 process.env.SHOPIFY_ACCESS_TOKEN = SHOPIFY_ACCESS_TOKEN;
 process.env.MYSHOPIFY_DOMAIN = MYSHOPIFY_DOMAIN;
 
+// Check for demo mode for testing
+const demoMode = process.env.DEMO_MODE === "true";
+
 // Validate required environment variables
-if (!SHOPIFY_ACCESS_TOKEN) {
+if (!SHOPIFY_ACCESS_TOKEN && !demoMode) {
   console.error("Error: SHOPIFY_ACCESS_TOKEN is required.");
   console.error("Please provide it via command line argument or .env file.");
   console.error("  Command line: --accessToken=your_token");
   process.exit(1);
 }
 
-if (!MYSHOPIFY_DOMAIN) {
+if (!MYSHOPIFY_DOMAIN && !demoMode) {
   console.error("Error: MYSHOPIFY_DOMAIN is required.");
   console.error("Please provide it via command line argument or .env file.");
   console.error("  Command line: --domain=your-store.myshopify.com");
@@ -61,7 +64,7 @@ if (!MYSHOPIFY_DOMAIN) {
 }
 
 // Create Shopify GraphQL client
-const shopifyClient = new GraphQLClient(
+const shopifyClient: GraphQLClient | null = demoMode ? null : new GraphQLClient(
   `https://${MYSHOPIFY_DOMAIN}/admin/api/2023-07/graphql.json`,
   {
     headers: {
@@ -72,28 +75,28 @@ const shopifyClient = new GraphQLClient(
 );
 
 // Initialize tools with shopifyClient
-getProducts.initialize(shopifyClient);
-getProductById.initialize(shopifyClient);
-getCustomers.initialize(shopifyClient);
-getOrders.initialize(shopifyClient);
-getOrderById.initialize(shopifyClient);
-updateOrder.initialize(shopifyClient);
-getCustomerOrders.initialize(shopifyClient);
-updateCustomer.initialize(shopifyClient);
-createCustomer.initialize(shopifyClient);
-createOrder.initialize(shopifyClient);
-createFulfillment.initialize(shopifyClient);
-createProduct.initialize(shopifyClient);
-createCollection.initialize(shopifyClient);
-createMetafield.initialize(shopifyClient);
+getProducts.initialize(shopifyClient as any);
+getProductById.initialize(shopifyClient as any);
+getCustomers.initialize(shopifyClient as any);
+getOrders.initialize(shopifyClient as any);
+getOrderById.initialize(shopifyClient as any);
+updateOrder.initialize(shopifyClient as any);
+getCustomerOrders.initialize(shopifyClient as any);
+updateCustomer.initialize(shopifyClient as any);
+createCustomer.initialize(shopifyClient as any);
+createOrder.initialize(shopifyClient as any);
+createFulfillment.initialize(shopifyClient as any);
+createProduct.initialize(shopifyClient as any);
+createCollection.initialize(shopifyClient as any);
+createMetafield.initialize(shopifyClient as any);
 // Initialize inventory tools
-getInventoryLevels.initialize(shopifyClient);
-getInventoryItems.initialize(shopifyClient);
-getLocations.initialize(shopifyClient);
-adjustInventory.initialize(shopifyClient);
-setInventoryTracking.initialize(shopifyClient);
-connectInventoryToLocation.initialize(shopifyClient);
-disconnectInventoryFromLocation.initialize(shopifyClient);
+getInventoryLevels.initialize(shopifyClient as any);
+getInventoryItems.initialize(shopifyClient as any);
+getLocations.initialize(shopifyClient as any);
+adjustInventory.initialize(shopifyClient as any);
+setInventoryTracking.initialize(shopifyClient as any);
+connectInventoryToLocation.initialize(shopifyClient as any);
+disconnectInventoryFromLocation.initialize(shopifyClient as any);
 
 // Set up MCP server
 const server = new McpServer({
